@@ -214,3 +214,9 @@ print(set(df['Transaction_ID']) == set(df1['Transaction_ID']))
 print((merge_df['Profit_x'] != merge_df['Profit_y']).sum())
 
 df.to_csv('Retail_Sales_Cleaned.csv', index=False)
+
+#EDA:Approximately 65% of customers placed more than one completed order during the analysis period, indicating a high level of repeat purchasing
+completed = df.loc[df['Order_Status'] == 'completed']
+total=completed['Customer_ID'].nunique()
+repeatcustomer=completed.groupby('Customer_ID')['Order_ID'].nunique()>1
+print(round(repeatcustomer.sum()/total*100,2))
