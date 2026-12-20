@@ -13,12 +13,6 @@ models:
         data_tests:
           - unique
           - not_null
-  - name: dim_date
-    columns:
-      - name: order_date
-        data_tests:
-          - unique
-          - not_null
   - name: dim_customer
     columns:
       - name: customer_id
@@ -26,8 +20,14 @@ models:
           - unique
           - not_null
   - name: fact_sales
+    semantic_model:
+      enabled: true
+    agg_time_dimension: order_date
     columns:
       - name: transaction_id
+        entity:
+          type: primary
+          name: transaction
         data_tests:
           - unique
           - not_null
@@ -53,11 +53,95 @@ models:
                 to: ref('dim_store')
                 field: store_id
       - name: order_date
+        granularity: day
+        dimension:
+          type: time
         data_tests:
           - not_null
           - relationships:
               arguments:
                 to: ref('dim_date')
                 field: order_date
+    metrics:
+      - name: net_sales
+        label: Net Sales
+        type: simple
+        agg: sum
+        expr: |
+          CASE
+            WHEN order_status='completed'
+              AND return_flag= FALSE
+            THEN sales_amount
+            ELSE 0
+          END
+
+      - name: total_profit
+        label: Total Profit
+        type: simple
+        agg: sum
+        expr: |
+          CASE
+            WHEN order_status= 'completed'
+              AND return_flag= FALSE
+            THEN profit
+            ELSE 0
+          END
+
+      - name: total_orders
+        label: Total Orders
+        type: simple
+        agg: count_distinct
+        expr: |
+          CASE 
+            WHEN order_status= 'completed'
+            THEN order_id
+            ELSE null
+          END
+
+      - name: profit_margin
+        label: Profit Margin
+        type: ratio
+        numerator: total_profit
+        denominator: net_sales
+
+      - name : aov
+        label: Average_Order_Value
+        type: ratio
+        numerator: net_sales
+        denominator: total_orders
+
+      - name: sales_yoy_growth
+        label: Sales YoY Growth
+        type: derived
+        expr: (current_sales - previous_sales) / NULLIF(previous_sales, 0)
+        input_metrics:
+          - name: net_sales
+            alias: current_sales
+
+          - name: net_sales
+            alias: previous_sales
+            offset_window: 1 year
+
+      - name: profit_yoy_growth
+        label: Profit YoY Growth
+        type: derived
+        expr: (current_profit - previous_profit) / NULLIF(previous_profit, 0)
+        input_metrics:
+          - name: total_profit
+            alias: current_profit
+
+          - name: total_profit
+            alias: previous_profit
+            offset_window: 1 year
+  - name: dim_date
+    time_spine:
+      standard_granularity_column: order_date
+    columns:
+      - name: order_date
+        granularity: day
+        data_tests:
+          - unique
+          - not_null
+      
 
       
