@@ -61,7 +61,7 @@ The cleaned dataset was then loaded into Snowflake, a cloud data warehouse. I co
 I implemented data quality tests and defined standardized business metrics in the dbt semantic layer.
 
 Finally, I imported the fact and dimension tables from Snowflake into Power BI, where I established table relationships, created DAX measures, and developed interactive reports.
-![Data Architecture](screenshots/retail_data_architecture.png)
+![Data Architecture](Screenshots/retail_data_architecture.png)
 
 ## Data Cleaning & Preparation
 I used Python, Pandas, and Matplotlib to perform data profiling, cleaning, outlier detection, and data validation before loading the data into Snowflake.
