@@ -77,3 +77,69 @@ I used Python, Pandas, and Matplotlib to perform data profiling, cleaning, outli
 ### Final Data Validation
 Before exporting the cleaned dataset, I checked transaction identifiers, record counts, financial calculations, and consistency between the original and cleaned dataset The final dataset contained 18,000 unique transactions and was exported as `Retail_Sales_Cleaned.csv` for further processing in Snowflake.
 
+## Data Modeling, Quality & Semantic Layer
+
+Using SQL and Jinja in dbt, I designed a star schema consisting of one fact table (FACT_SALES) and four dimension tables (DIM_CUSTOMER, DIM_PRODUCT, DIM_STORE, and DIM_DATE).
+I implemented uniqueness, not-null, and relationship tests to ensure data quality and referential integrity.
+I also defined seven business metrics in the dbt semantic layer: Net Sales, Total Profit, Total Orders, Profit Margin, Average Order Value, Sales YoY Growth, and Profit YoY Growth.
+The main financial KPIs were validated by comparing dbt results with Power BI calculations.
+## Technology Stack
+
+- Python, Pandas, Matplotlib
+- Snowflake
+- dbt, SQL, Jinja, YAML
+- Power BI, Power Query, DAX
+- Git & GitHub
+
+## Power BI Dashboards
+
+I developed four interactive report pages in Power BI to analyze business performance from different perspectives. The reports include DAX measures, dynamic filters, tooltips, conditional formatting, and page navigation.
+
+### 1. Retail Sales Overview
+
+Provides an overview of financial KPIs, annual and monthly sales trends, geographical performance, and product category sales.
+
+![Retail Sales Overview](Screenshots/Overview.png)
+
+### 2. Product & Profitability Analysis
+
+Analyzes product profitability, discount rates, profit margins, return rates, and top-performing products.
+
+![Product Analysis](Screenshots/Product%26profitability%20Analysis.png)
+
+### 3. Customer Insights
+
+Explores customer demographics, purchasing behavior, customer loyalty, average order value, customer ratings, and top customers by revenue.
+
+![Customer Insights](Screenshots/Customer%20Insights.png)
+
+### 4. Store & Channel Performance
+
+Compares store profitability, sales channels, delivery performance, and operational KPIs.
+
+![Store and Channel Performance](Screenshots/Store%20%26%20Channel%20Performance.png)
+
+## Key Business Insights
+
+- Total net sales reached approximately 5.18 million, with a total profit of 1.04 million and an overall profit margin of 20.08%.
+- Sales increased by 22.08% in 2025 compared with 2024.
+- Electronics accounted for approximately 59.4% of total net sales.
+- Online was the leading sales channel, generating approximately 1.91 million in net sales.
+- Approximately 64.68% of customers made repeat purchases.
+- Customers aged 35–44 contributed the most to sales.
+- The Los Angeles store generated the highest total profit.
+- Transactions with a 30% discount recorded a negative profit margin of 7.45%. However, this group contained only six orders, highlighting the importance of sample size when interpreting results.
+
+## Lessons Learned
+
+This project strengthened my practical experience in data cleaning, cloud data warehousing, dimensional modeling, data quality testing, semantic layer development, and business intelligence.
+One of the most important lessons was the importance of consistent KPI definitions, data validation, and understanding business context before drawing conclusions from data.
+
+## Power BI Report
+
+The Power BI report is available in this repository and can be downloaded and opened in Power BI Desktop.
+[Download Power BI Report](Retail_Sales_Intelligence.pbix)
+
+## Author
+Azadeh Taati
+Data Analytics | Business Intelligence | Analytics Engineering
