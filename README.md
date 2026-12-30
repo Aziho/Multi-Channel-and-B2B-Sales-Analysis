@@ -138,8 +138,10 @@ One of the most important lessons was the importance of consistent KPI definitio
 ## Power BI Report
 
 The Power BI report is available in this repository and can be downloaded and opened in Power BI Desktop.
+
 [Download Power BI Report](Retail_Sales_Intelligence.pbix)
 
 ## Author
 Azadeh Taati
+
 Data Analytics | Business Intelligence | Analytics Engineering
