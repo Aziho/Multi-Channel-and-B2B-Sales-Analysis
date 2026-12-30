@@ -1,0 +1,28 @@
+{{config(materialized='table')}}
+
+select transaction_id,
+order_id,
+customer_id,
+product_id,
+store_id,
+order_date,
+order_time,
+quantity,
+unit_price,
+discount_percentage,
+sales_amount,
+cost_amount,
+profit,
+customer_age,
+customer_segment,
+customer_rating,
+payment_method,
+order_status,
+shipping_method,
+delivery_days,
+return_flag,
+return_reason,
+sales_representative,
+promotion_code,
+inventory_level
+from {{ref('stg_retail_sales')}}
