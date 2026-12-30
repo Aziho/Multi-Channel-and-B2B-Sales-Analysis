@@ -62,3 +62,18 @@ I implemented data quality tests and defined standardized business metrics in th
 
 Finally, I imported the fact and dimension tables from Snowflake into Power BI, where I established table relationships, created DAX measures, and developed interactive reports.
 ![Data Architecture](screenshots/retail_data_architecture.png)
+
+## Data Cleaning & Preparation
+I used Python, Pandas, and Matplotlib to perform data profiling, cleaning, outlier detection, and data validation before loading the data into Snowflake.
+### Data Cleaning Steps
+- **Data Type Conversion:** Converted date, numeric, and string columns to appropriate data types.
+- **Duplicate Removal:** Identified and removed 45 duplicate records, reducing the dataset from 18,045 to 18,000 unique transactions.
+- **Missing Value Handling:** Replaced missing customer ages with the mean age, handled missing categorical values, and recovered missing product names using their corresponding Product IDs.
+- **Data Standardization:** Removed unnecessary whitespace, standardized text values, and corrected inconsistent payment methods and gender categories.
+- **Outlier Detection:** Used descriptive statistics, skewness analysis, and box plots to identify unusual values.
+- **Data Correction:** Investigated and corrected invalid customer ages, negative and zero quantities, incorrect discount percentages, and unit price inconsistencies.
+- **Financial Validation:** Recalculated profit for 110 inconsistent records using sales and cost amounts, with a rounding tolerance of 0.01.
+- **Business Logic Validation:** Identified 76 records with sales calculation discrepancies greater than 0.05. I retained the original sales amounts because there was insufficient evidence to determine the correct values.
+### Final Data Validation
+Before exporting the cleaned dataset, I checked transaction identifiers, record counts, financial calculations, and consistency between the original and cleaned dataset The final dataset contained 18,000 unique transactions and was exported as `Retail_Sales_Cleaned.csv` for further processing in Snowflake.
+
