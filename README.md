@@ -52,6 +52,8 @@ The dataset includes the following categories of information:
 - **Operational Information:** Sales Channel, Payment Method, Shipping Method, Delivery Days, Return Status, Customer Rating, and Inventory Level.
 
 A data dictionary is also included in the repository to describe the dataset's fields.
+The dataset was obtained from Kaggle and contains retail sales transactions from 2022 to 2025
+Data Source: https://www.kaggle.com/datasets/danielsowah123/retail-sales-dataset
 ## Data Architecture
 
 The original data was provided as a CSV file containing 18,045 transaction records. Using Python and Pandas, I cleaned the data, removed duplicate records, and validated data quality.
